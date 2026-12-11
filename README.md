@@ -1,8 +1,18 @@
 # Судоку без спешки
 
-![Главное меню, ПК](QA/evidence/BVT-001_initial_menu.png)
+![Главное меню](docs/screenshots/01-main-menu.webp)
 
-<img src="QA/evidence/TC-CORE-mini_mobile.png" alt="Партия Мини на мобильном экране" width="300">
+<details>
+<summary>Другие игровые экраны</summary>
+
+![Классика 9×9](docs/screenshots/02-classic-9x9.webp)
+
+![Острова: области неправильной формы](docs/screenshots/03-irregular-regions.webp)
+
+![Мини 6×6](docs/screenshots/04-mini-6x6.webp)
+
+</details>
+
 
 ## Краткое описание
 
