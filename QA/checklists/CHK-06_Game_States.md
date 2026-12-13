@@ -1,12 +1,14 @@
-# CHK-06 Game States
+# Состояния игры
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-06-001 | Menu/levels/game transitions | Fresh build | Correct screen state | P0 | State | PASS |  |  |  |
-| CHK-06-002 | User pause freezes interaction | Active game | Modal/inert/pause | P0 | State | PASS |  |  |  |
-| CHK-06-003 | Escape resumes from pause | Pause modal | Returns to game | P1 | Keyboard | PASS |  |  |  |
-| CHK-06-004 | Blur/visibility pause | Real browser | Timer/save correct | P1 | Lifecycle | NOT_RUN |  |  |  |
-| CHK-06-005 | Nested pause reasons | Modal + blur | Resume only after all cleared | P1 | State | NOT_RUN |  |  |  |
-| CHK-06-006 | Lose state | N/A | No lose state by design | P3 | State | NOT_APPLICABLE | Errors are recoverable |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-06-001 | Перейти из меню к выбору режима и на поле → открывается нужный экран | P0 | Пройдено | — |
+| CHK-06-002 | Включить паузу в игре → окно открывается, взаимодействие с полем остановлено | P0 | Пройдено | — |
+| CHK-06-003 | Нажать Escape в паузе → возврат в игру | P1 | Пройдено | — |
+| CHK-06-004 | Свернуть или скрыть вкладку → таймер и сохранение работают правильно | P1 | Не запускали | — |
+| CHK-06-005 | Открыть окно, сменить вкладку и вернуться → возобновление только после снятия всех причин паузы | P1 | Не запускали | — |
+| CHK-06-006 | Проигрыш → отдельного состояния нет, ошибки можно исправлять | P3 | Не применимо | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-06_Game_States.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

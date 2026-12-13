@@ -1,45 +1,19 @@
-# 05 — Requirements and Oracles
+# Что считаем правильным поведением
 
-## Иерархия oracle
+Сначала сверяемся с текстом и обучением в игре, затем с согласованным поведением других экранов, кодом и правилами судоку. Для платформы ориентируемся на требования Яндекс Игр; для доступности — на принципы WCAG. Это не сертификат соответствия.
 
-1. Явные тексты интерфейса и tutorial.
-2. Согласованное поведение внутри проекта.
-3. Код/configuration как фактическая спецификация.
-4. Правила Sudoku.
-5. Публичные требования Yandex Games.
-6. WCAG 2.2/Xbox accessibility best practices.
-7. Общепринятые пользовательские ожидания.
+| ID | Что ожидаем | Основание |
+|---|---|---|
+| REQ-CORE-001 | У каждой задачи ровно одно решение | Условие генератора и его самопроверка |
+| REQ-CORE-002 | Исходные клетки не меняются | Текст и код |
+| REQ-CORE-003 | Победа только при полном совпадении с решением | Код |
+| REQ-SAVE-001 | Текущая партия восстанавливается после повторного запуска | «Продолжить» и код сохранений |
+| REQ-STATE-001 | Таймер останавливается на паузе, в скрытой вкладке и при потере фокуса | Код паузы |
+| REQ-UI-001 | После хода должна быть доступна отмена | Кнопка, подпись, обработчик и история есть; нужен ответ разработчика |
+| REQ-ACC-001 | Программа чтения с экрана должна получать игровые сообщения | `aria-live="polite"` и принципы WCAG |
+| REQ-PLAT-001 | Площадка получает сигналы готовности и игры; сохраняются данные | Документация и код; в рабочем SDK не проверяли |
+| REQ-LOC-001 | Русские и английские строки не смешиваются и не обрезаются | Словари и интерфейс |
 
-| REQ ID | Ожидаемое поведение | Oracle | Уверенность |
-|---|---|---|---|
-| REQ-CORE-001 | Каждая созданная задача имеет ровно одно решение | `createPuzzle` explicit invariant/self-tests | High |
-| REQ-CORE-002 | Given cells нельзя менять | UI message + code | High |
-| REQ-CORE-003 | Победа только при полном совпадении с solution | code | High |
-| REQ-SAVE-001 | Active game восстанавливается после перезапуска | Continue UI + persistence code | High |
-| REQ-STATE-001 | Таймер останавливается на pause/blur/hidden | pause architecture | High |
-| REQ-UI-001 | Undo должен быть доступен после хода | control exists, translation, handler, enabled logic | Medium; developer confirmation requested |
-| REQ-ACC-001 | Status feedback должно быть доступно assistive technology | `aria-live=polite`, WCAG principles | High |
-| REQ-PLAT-001 | SDK signals и saves должны работать на platform | Yandex docs + code | High, runtime unverified |
-| REQ-LOC-001 | RU/EN строки не смешиваются и не обрезаются | translations + UI | Medium |
+Поражение не считаем недостающей функцией: отдельный экран не предусмотрен. Целевой уровень доступности не согласован. [Источники](25_SOURCES.md).
 
-## Неоднозначные требования
-
-- Undo: функция полностью реализована, но control скрыт CSS. Считается дефектом внутренней согласованности до решения разработчика.
-- Нет defeat state: считается design choice, а не missing feature.
-- Web accessibility: требуемый уровень conformance не задан; отчёт даёт применимые findings без заявления WCAG conformance.
-
-
-## Методологические и платформенные источники
-
-Проверено 2026-07-20. Источники используются как методическая база; документ **не заявляет соответствие или сертификацию**.
-
-- [ISTQB Certified Tester Foundation Level v4.0.1](https://istqb.org/sdm_downloads/istqb-certified-tester-foundation-level-syllabus-v4-0/) — терминология, риск-ориентированный подход, техники тест-дизайна.
-- [ISO/IEC/IEEE 29119-1:2022](https://www.iso.org/standard/81291.html) — общие понятия тестирования.
-- [ISO/IEC/IEEE 29119-2:2021](https://www.iso.org/obp/ui/en/) — процессы тестирования.
-- [ISO/IEC/IEEE 29119-3:2021](https://www.iso.org/standard/79429.html) — тестовая документация.
-- [Yandex Games SDK](https://yandex.com/dev/games/doc/en/sdk) — назначение и обязательность SDK для публикации.
-- [Yandex Games: Player data](https://yandex.com/dev/games/doc/en/sdk/sdk-player) — облачные данные игрока.
-- [Yandex Games: Advertising](https://yandex.com/dev/games/doc/en/sdk/sdk-adv) — rewarded video и рекламные callback-и.
-- [Yandex Games: Game loading and gameplay markup](https://yandex.com/dev/games/doc/en/sdk/sdk-game-events) — ready/start/stop.
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) — доступность веб-интерфейса.
-- [Xbox Accessibility Guidelines](https://learn.microsoft.com/en-us/xbox/accessibility/guidelines) — игровые accessibility-практики.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/05_REQUIREMENTS_AND_ORACLES.md) · [К оглавлению проверки](README.md)

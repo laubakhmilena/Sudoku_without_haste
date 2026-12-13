@@ -1,66 +1,15 @@
-# 06 — Risk-Based Test Strategy
+# Что проверять в первую очередь
 
-## Цели
+Начинаем с того, что сильнее всего влияет на игрока: запуск, уникальность задач, ввод, сохранение, пауза и победа. Затем проверяем размеры экрана, управление, доступность, локализацию и Яндекс Игры.
 
-Подтвердить, что игрок может открыть игру, создать корректную задачу, управлять клетками, сохранить/возобновить прогресс и завершить партию без блокирующих ошибок. Вторичная цель — проверить responsive UI, accessibility и Yandex integrations.
+1. Проверить синтаксис и запуск. Запустить самопроверку генератора.
+2. Пройти короткий маршрут: меню → режим → ввод → сохранение → пауза → победа.
+3. Проверить изменённую механику и соседние места. Для чисел проверить допустимые и недопустимые значения, для подсказок — ноль и максимум, для паузы — сочетания причин.
+4. Повторить основные тесты. Отдельно попробовать быстрые клики, неверный порядок и повреждённое сохранение.
+5. Перед публикацией проверить работу игры из настоящего пакета на Яндекс Играх.
 
-## Scope
+Начинать проверку стоит, когда известна сборка, файлы на месте и тестовый запуск возможен. Остановиться, если игра не запускается, генератор не создаёт задачи, теряется прогресс или условия тестирования не дают достоверного результата. Отсутствие наблюдений не записываем как дефект.
 
-Включено: gameplay, generator, UI, input, state, local save, settings, localization static review, responsive layouts, SDK code review. Исключено на текущем окружении: moderation, real ads/cloud, physical devices, assistive technology, full browser matrix, real sound/GPU performance.
+Перед выпуском критические проверки должны быть пройдены, дефекты S1/S2 — закрыты, а непроверенные риски — явно перечислены. S1–S4 — насколько проблема мешает игроку, P0–P3 — очередность исправления. Скриншоты складываем в `QA/evidence`, журналы — в `QA/logs`; в имени указываем ID проверки или дефекта.
 
-## Подход для одного разработчика
-
-1. BVT + generator self-test.
-2. Critical smoke: menu → mode → input → save → pause → win transition.
-3. Targeted checks по изменённой системе.
-4. Critical/Core regression.
-5. 20–30 минут exploratory charter.
-6. Release readiness update.
-
-## Техники
-
-Equivalence partitions (valid/invalid digits), boundary values (0,1,size, full board, 0 hints), state transitions, decision tables (autoCheck/value correctness), pairwise viewport/input/settings, negative/corrupt save, user journeys, error guessing and interruption heuristics.
-
-## Entry criteria
-
-Files complete, JS syntax valid, test build identifier known, no destructive setup, runtime opens.
-
-## Suspension criteria
-
-Startup crash, generator cannot create any critical mode, repeated data loss, environment invalidates observations, test artifacts differ from release files.
-
-## Exit criteria
-
-- BVT and critical smoke executed.
-- No open S1/S2 for release decision.
-- Critical risks have result or explicit accepted gap.
-- Known issues and NOT_RUN are visible.
-- Platform integration tested in platform preview before public release.
-
-## Evidence
-
-Screenshots in `QA/evidence`; command output in `QA/logs`; temporary runtime only in `QA/work`. Evidence names include test/bug ID.
-
-## Severity/Priority
-
-Use S1–S4 and P0–P3 from instruction. Severity = player impact; Priority = release/business ordering. Static suspicion is not a confirmed bug.
-
-## Time-limited order
-
-Generator/startup → critical gameplay → save → pause/lifecycle → win → navigation → input → responsive → accessibility → platform → extended negative/performance.
-
-
-## Методологические и платформенные источники
-
-Проверено 2026-07-20. Источники используются как методическая база; документ **не заявляет соответствие или сертификацию**.
-
-- [ISTQB Certified Tester Foundation Level v4.0.1](https://istqb.org/sdm_downloads/istqb-certified-tester-foundation-level-syllabus-v4-0/) — терминология, риск-ориентированный подход, техники тест-дизайна.
-- [ISO/IEC/IEEE 29119-1:2022](https://www.iso.org/standard/81291.html) — общие понятия тестирования.
-- [ISO/IEC/IEEE 29119-2:2021](https://www.iso.org/obp/ui/en/) — процессы тестирования.
-- [ISO/IEC/IEEE 29119-3:2021](https://www.iso.org/standard/79429.html) — тестовая документация.
-- [Yandex Games SDK](https://yandex.com/dev/games/doc/en/sdk) — назначение и обязательность SDK для публикации.
-- [Yandex Games: Player data](https://yandex.com/dev/games/doc/en/sdk/sdk-player) — облачные данные игрока.
-- [Yandex Games: Advertising](https://yandex.com/dev/games/doc/en/sdk/sdk-adv) — rewarded video и рекламные callback-и.
-- [Yandex Games: Game loading and gameplay markup](https://yandex.com/dev/games/doc/en/sdk/sdk-game-events) — ready/start/stop.
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/) — доступность веб-интерфейса.
-- [Xbox Accessibility Guidelines](https://learn.microsoft.com/en-us/xbox/accessibility/guidelines) — игровые accessibility-практики.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/06_TEST_STRATEGY.md) · [К оглавлению проверки](README.md)

@@ -1,12 +1,14 @@
-# CHK-18 Negative And Recovery
+# Ошибки и восстановление
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-18-001 | Wrong digit | autoCheck on | Recoverable error | P0 | Negative | PASS |  |  |  |
-| CHK-18-002 | Given cell edit attempt | Given selected | No change | P1 | Negative | NOT_RUN |  |  |  |
-| CHK-18-003 | Corrupt storage | Bad JSON/data | Safe defaults | P0 | Recovery | NOT_RUN |  |  |  |
-| CHK-18-004 | SDK absent | Local QA runtime | Core works | P0 | Recovery | PASS | SDK skipped in QA bundle; code handles absence |  |  |
-| CHK-18-005 | Ad error/close without reward | Platform | No duplicate reward/stuck pause | P1 | Recovery | BLOCKED |  |  |  |
-| CHK-18-006 | Rapid/invalid order | Chaos charter | No soft lock | P1 | Exploratory | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-18-001 | Ввести неверную цифру с автопроверкой → ошибку можно исправить | P0 | Пройдено | — |
+| CHK-18-002 | Попробовать изменить исходную клетку → число остаётся прежним | P1 | Не запускали | — |
+| CHK-18-003 | Запустить с повреждённым JSON → безопасный запуск | P0 | Не запускали | — |
+| CHK-18-004 | Запустить без SDK → основные сценарии работают; SDK был пропущен в тестовой копии | P0 | Пройдено | — |
+| CHK-18-005 | Закрыть рекламу без награды или получить её ошибку → нет второй награды или вечной паузы | P1 | Заблокировано | — |
+| CHK-18-006 | Сделать быстрые действия в неправильном порядке → игра не застревает | P1 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-18_Negative_And_Recovery.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

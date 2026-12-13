@@ -1,29 +1,17 @@
-# 20 — Release Readiness Report
+# Можно ли было выпускать проверенную сборку
 
-## Verdict: INSUFFICIENT DATA
+**Итог на 20 июля 2026: данных недостаточно.**
 
-The isolated game logic starts and the tested core flows are stable. No S1/S2 defects were found. However, public release readiness cannot be established because Yandex SDK/cloud/rewarded-ad behavior, exact served package, natural complete solve, real device/browser coverage and long-session performance were not executed.
+Игра запускалась в тестовом окружении, основные проверенные сценарии работали, серьёзных блокирующих дефектов S1/S2 не обнаружили. Но полного прохождения, обычного запуска релизного архива и реальной работы площадки эта проверка не подтверждает.
 
-## Blocking evidence gaps
+Перед решением о выпуске:
 
-- Yandex preview/moderation smoke.
-- Real cloud save and rewarded video callbacks.
-- Full release archive and referenced icon.
-- Natural full solution and full incorrect-board path.
-- Physical mobile and screen-reader tests.
-- Soak/performance measurement.
+1. Исправить или явно принять два дефекта P1: скрытая отмена хода и скрытые сообщения для программы чтения с экрана.
+2. Проверить комплектность архива, в том числе иконку, обычный запуск и повторную загрузку.
+3. В предпросмотре Яндекс Игр проверить сигналы готовности и начала/конца игры, сохранение/загрузку из облака и награду за рекламу.
+4. Вручную решить целую задачу и проверить полностью заполненное, но неверное поле.
+5. Пройти основные шаги на реальном телефоне и с экранным диктором; проверить долгую сессию и скорость.
 
-## Open confirmed defects
+После этого повторно принять решение с учётом оставшихся рисков. [Итоги прогона](19_TEST_EXECUTION_REPORT.md).
 
-- BUG-001 Undo is inaccessible (S3/P1).
-- BUG-002 aria-live feedback is hidden (S3/P1).
-
-## Conditions to change verdict
-
-1. Fix or explicitly accept both P1 issues.
-2. Pass Yandex platform smoke including ready/start/stop, Player save/load and rewarded ad.
-3. Pass clean install/reload and one natural full puzzle.
-4. Verify release package assets.
-5. Complete at least critical physical mobile and accessibility checks.
-
-After these, reassess for `CONDITIONAL GO` or `GO` based on remaining S3/S4 and accepted risks.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/20_RELEASE_READINESS_REPORT.md) · [К оглавлению проверки](README.md)

@@ -1,11 +1,13 @@
-# CHK-12 Graphics And Animation
+# Графика и анимация
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-12-001 | No missing board/UI graphics | Test viewports | Controls render | P1 | Visual | PASS | Screenshots reviewed |  | evidence/mobile-390x844.png |
-| CHK-12-002 | Mode region/diagonal styling visible | Modes | Rules visually distinguishable | P1 | Visual | PASS | Desktop mode and boards observed |  |  |
-| CHK-12-003 | Focus/selected/error states distinct | Interactions | State visible | P1 | Visual | PASS |  |  |  |
-| CHK-12-004 | Animation transitions no artifacts | Interactions | No stuck transition | P2 | Visual | NOT_RUN |  |  |  |
-| CHK-12-005 | Referenced favicon present | Release package | No missing asset | P3 | Packaging | BLOCKED | Not provided |  | logs/build.log |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-12-001 | Открыть поле в проверяемых размерах → все изображения и кнопки видны | P1 | Пройдено | [mobile-390x844.png](../evidence/mobile-390x844.png) |
+| CHK-12-002 | Запустить режимы → границы областей и диагонали различимы | P1 | Пройдено | — |
+| CHK-12-003 | Проверить фокус, выбранную клетку и ошибку → состояния видны и отличаются | P1 | Пройдено | — |
+| CHK-12-004 | Перейти между экранами → анимации не застревают | P2 | Не запускали | — |
+| CHK-12-005 | Открыть иконку вкладки из полного архива → файл загружается; в предоставленных файлах его не было | P3 | Заблокировано | [build.log](../logs/build.log) |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-12_Graphics_And_Animation.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

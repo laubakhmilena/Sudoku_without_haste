@@ -1,58 +1,13 @@
-# 08 — Test Plan
+# План проверки
 
-- Document ID: TP-LS-001
-- Version: 1.0
-- Date: 2026-07-20
-- Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Документ TP-LS-001, версия 1.0; 20 июля 2026. Сборка: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`.
 
-## Objectives and scope
+1. Открыть меню, выбрать режим, начать «Классику». Проверить правильное и неверное число, паузу, «Продолжить» и переход к победе.
+2. Проверить все четыре режима, генератор, ввод, заметки, подсказки, настройки и состояния паузы. Попробовать быстрые клики, повреждённое и старое сохранение, сброс и ошибочно заполненное поле.
+3. Проверить размеры 1440×900, 800×600, 390×844 и 320×568. Отдельные прогоны: Chrome/Edge/Firefox на компьютере, Chrome на Android, Safari на iOS и предпросмотр Яндекс Игр.
+4. Проверить доступность, английскую версию и производительность на реальном устройстве. После исправления повторить сам дефект и связанные сценарии.
+5. Перед выпуском проверить полный архив и провести одну партию вручную от начала до победы. На Яндекс Играх отдельно пройти загрузку, восстановление из облака и рекламу.
 
-Validate critical user journey, puzzle integrity, state/persistence and presentation. Platform functions are in scope but blocked until Yandex preview. Controller, purchases, multiplayer and physics are out of scope because absent.
+Мультиплеер, покупки, контроллер и физика не входят в план: их нет в игре. Данные для тестов: чистое хранилище, сохранение каждого режима, ноль и максимум подсказок, большие счётчики и воспроизводимые параметры генерации. [Критерии начала и остановки](06_TEST_STRATEGY.md).
 
-## Test objects
-
-HTML structure, CSS responsive rules, game state, four generators, input, persistence v2/migration, SDK adapters, accessibility semantics.
-
-## Platforms/environments
-
-Current: Chromium headless Debian at 1440x900, 800x600, 390x844, 320x568. Future matrix: Chrome/Edge/Firefox desktop; Android Chrome; iOS Safari; Yandex embedded preview.
-
-## Test data
-
-Fresh storage; active saves for each mode; correct/wrong values; 0/max hints; corrupt/missing save; v1 save; large stats; SDK callback sequences; deterministic seeds.
-
-## Execution order
-
-1. BVT.
-2. Smoke.
-3. Critical path.
-4. Functional and negative.
-5. Exploratory.
-6. Save/state.
-7. UI/UX and accessibility.
-8. Performance/compatibility.
-9. Regression.
-10. Release Candidate.
-
-## Entry/exit/suspension
-
-See `06_TEST_STRATEGY.md`. Public-release exit additionally requires Yandex preview smoke, real reload, cloud/ad checks, and no open S1/S2.
-
-## Defect/reporting rules
-
-Confirmed issue requires reproducible observation or deterministic static contradiction (for example control forced hidden despite active implementation). Suspicions go to Potential Defects. Retest fixes plus local regression. Evidence saved by ID.
-
-## Smoke plan
-
-Initial menu; mode list; Classic start; correct/wrong entry; pause/resume; persistence; completion transition; close. Platform smoke separately.
-
-## Regression plan
-
-- Critical: startup/generator/save/win.
-- Core: all modes/input/settings/pause.
-- Extended: localization/accessibility/responsive/platform.
-- Full: all test cases and charters.
-
-## Open questions
-
-Undo intent, full package contents, browser support, platform requirements, accessibility target, telemetry policy.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/08_TEST_PLAN.md) · [К оглавлению проверки](README.md)

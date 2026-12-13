@@ -1,11 +1,13 @@
-# CHK-05 UI And HUD
+# Интерфейс и счётчики
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-05-001 | Timer/mistakes/hints/progress visible | Game | Correct labels/values | P0 | UI | PASS |  |  | evidence/TC-CORE-mini_mobile.png |
-| CHK-05-002 | Progress uses correct cells | Correct/wrong input | Only correct increases | P1 | UI | PASS | Observed correct calculation via code/runtime |  |  |
-| CHK-05-003 | Large numbers/text do not overflow | Injected boundaries | Readable HUD | P2 | Boundary | NOT_RUN |  |  |  |
-| CHK-05-004 | Focus indicator visible | Keyboard | Visible outline | P1 | Accessibility | PASS | CSS focus-visible and runtime keyboard |  |  |
-| CHK-05-005 | Status feedback accessible | Wrong move | aria-live announced | P1 | Accessibility | FAIL | display:none removes live region | BUG-002 | logs/tests.log |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-05-001 | Открыть игру → таймер, ошибки, подсказки и прогресс видны и подписаны правильно | P0 | Пройдено | [TC-CORE-mini_mobile.png](../evidence/TC-CORE-mini_mobile.png) |
+| CHK-05-002 | Ввести правильные и неверные числа → растёт только прогресс по верным клеткам | P1 | Пройдено | — |
+| CHK-05-003 | Подставить крайние числа и длинный текст → показатели не обрезаются | P2 | Не запускали | — |
+| CHK-05-004 | Перейти на клавиатуру → рамка фокуса видна | P1 | Пройдено | — |
+| CHK-05-005 | Сделать неверный ход → сообщение доступно экранному диктору; блок скрыт через `display:none` | P1 | Не пройдено | BUG-002 · [tests.log](../logs/tests.log) |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-05_UI_And_HUD.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

@@ -1,33 +1,12 @@
-# 16 — Performance and Compatibility
+# Скорость и совместимость
 
-## Recorded measurements
+| Проверка | Результат | Ограничение |
+|---|---|---|
+| `lightSudokuSelfTest(50)` | 200 задач, 72 мс, 0 ошибок | Chromium в тестовом окружении, не замер скорости у игрока |
+| «Мини» при 390×844, 320×568, 800×600 | Нет выхода за границы страницы | По одному запуску на размер, касания имитировались |
 
-| Scenario | Build/environment | Method | Duration/sample | Result | Limitation |
-|---|---|---|---|---|---|
-| Generator self-test | QA bundle, Chromium 144 | `lightSudokuSelfTest(50)` | 200 puzzles | 72 ms total, zero problems | Headless high-resource host; not gameplay SLA |
-| Responsive 390x844 | Touch emulation | bounding boxes/scroll dimensions | one Mini launch | no document overflow | Emulation, not physical device |
-| Responsive 320x568 | Touch emulation | same | one Mini launch | no overflow | same |
-| Responsive 800x600 | Browser viewport | same | one Mini launch | no overflow | same |
+FPS, отдельные кадры, память, нагрузку процессора и видеокарты **не измеряли**. Не проверили реальные мобильные браузеры, Windows Chrome/Edge, Firefox, Safari, полноэкранный режим и масштаб ОС 125–200%. Проверка встроенного браузера Яндекс Игр была заблокирована.
 
-FPS, frame time, memory, CPU and GPU were not measured and must not be inferred.
+Ориентиры, не требования: меню примерно за 3 секунды на целевом устройстве; исследовать генерацию дольше 500 мс на слабом устройстве; избегать заметной задержки ввода и постоянного роста памяти за 60 минут.
 
-## Recommended thresholds (not requirements)
-
-- Interactive menu within ~3 s on target network/device.
-- Puzzle generation without noticeable UI freeze; investigate >500 ms on low-end device.
-- Stable 60 FPS where platform/browser allows; Sudoku is usable at lower rates but input latency should remain imperceptible.
-- No sustained memory growth over a 60-minute session.
-
-## Future matrix
-
-| Configuration | Status |
-|---|---|
-| Chrome/Edge Windows desktop | NOT_TESTED |
-| Firefox desktop | NOT_TESTED |
-| Safari macOS/iOS | NOT_TESTED |
-| Android Chrome physical phone | NOT_TESTED |
-| Yandex embedded desktop/mobile | BLOCKED |
-| Fullscreen, resize, OS scaling 125–200% | NOT_TESTED |
-| Mouse/keyboard | PARTIAL PASS (synthetic) |
-| Touch | PARTIAL PASS (emulated) |
-| Controller | NOT_APPLICABLE |
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/16_PERFORMANCE_AND_COMPATIBILITY.md) · [К оглавлению проверки](README.md)

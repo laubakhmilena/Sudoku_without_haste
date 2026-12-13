@@ -1,15 +1,15 @@
-# 11 — Smoke Suite
+# Быстрая проверка после изменений
 
-| Order | Test | Current result |
-|---:|---|---|
-| 1 | BVT-001 initial launch | PASS |
-| 2 | Mode cards available | PASS |
-| 3 | Start each mode configuration | PASS |
-| 4 | Correct/wrong input | PASS |
-| 5 | Pause/resume | PASS |
-| 6 | Save/continue | PASS |
-| 7 | Victory transition | PASS with debug-helper limitation |
-| 8 | Close/page lifecycle | NOT_RUN |
-| 9 | Yandex ready/cloud/ad | BLOCKED |
+| Что проверили | Результат |
+|---|---|
+| Открывается стартовое меню (BVT-001) | Пройдено |
+| Видны карточки режимов, каждый режим запускается | Пройдено |
+| Правильное и ошибочное число, пауза и продолжение | Пройдено |
+| Сохранение и восстановление | Пройдено в тестовой копии |
+| Переход к победе | Пройдено на готовом решении, не ручная партия |
+| Закрытие страницы и сохранение при выходе | Не запускали |
+| Готовность, облако и реклама на Яндекс Играх | Заблокировано окружением |
 
-Smoke passes for the isolated browser logic. Platform smoke is not passed because it was not executed.
+Это проверка изолированной версии, не проверка на площадке.
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/11_SMOKE_SUITE.md) · [К оглавлению проверки](README.md)

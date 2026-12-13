@@ -1,32 +1,7 @@
-# QA Progress
+# Что уже проверили и что осталось
 
-- Date: 2026-07-20
-- Status: DOCUMENTATION_COMPLETE / PLATFORM_TESTS_BLOCKED
+20 июля 2026 года завершили документацию и проверки изолированной версии: запуск, 200 задач генератора, ввод, заметки, пауза, локальное сохранение, настройки, переход к победе и три узких размера окна. Зафиксировали 56 тестов, 20 чек-листов, два подтверждённых дефекта и четыре подозрения.
 
-## Completed
+Остались проверки на Яндекс Играх, на реальных телефонах и с экранным диктором, фактическое аудио, долгая сессия и ручное прохождение полной партии. Тестировали копии без изменения исходников игры. [Отчёт с результатами](19_TEST_EXECUTION_REPORT.md).
 
-- Safe source inventory and environment capture.
-- JS syntax/build verification.
-- Chromium QA runtime without source modifications.
-- 200 deterministic generator checks across four modes.
-- Core input, notes, pause, persistence, settings, victory transition and responsive checks.
-- Full requested QA document structure, 20 checklists, test cases CSV, bug CSV and traceability CSV.
-- Two confirmed defects and four potential defects separated correctly.
-
-## In progress / remaining
-
-- Yandex platform preview and exact served package.
-- Physical browser/mobile, audio, screen reader and long-session testing.
-- Natural full puzzle solve and extended negative suite.
-
-## Limitations
-
-Chromium URL navigation and local server were blocked by managed environment policy. Dynamic tests used unchanged source copies combined into `QA/work/runtime/bundle.html` and an in-memory localStorage shim. No game source file was modified.
-
-## Created files
-
-All `QA/00`–`QA/25` documents, `QA/checklists/*`, CSVs, evidence, logs and QA work scripts.
-
-## Actual execution summary
-
-See `19_TEST_EXECUTION_REPORT.md`. Confirmed defects: BUG-001 and BUG-002. Current release verdict: `INSUFFICIENT DATA`.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/PROGRESS.md) · [К оглавлению проверки](README.md)

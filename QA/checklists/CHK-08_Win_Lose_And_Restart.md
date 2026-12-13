@@ -1,11 +1,13 @@
-# CHK-08 Win Lose And Restart
+# Победа и новая партия
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-08-001 | Solved board victory | Solution state | Victory modal | P0 | Win | PASS | Debug transition |  |  |
-| CHK-08-002 | Full wrong board rejected | Full incorrect board | Errors modal, no win | P0 | Negative | NOT_RUN |  |  |  |
-| CHK-08-003 | New grid confirmation | Active game | Cancel/replace correct | P1 | Restart | NOT_RUN |  |  |  |
-| CHK-08-004 | Restart resets board counters | Confirmed new grid | New puzzle state | P1 | Restart | NOT_RUN |  |  |  |
-| CHK-08-005 | Separate loss condition | N/A | None expected | P3 | Lose | NOT_APPLICABLE | No loss design |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-08-001 | Подставить решённое поле → окно победы; это пробный переход, не ручное прохождение | P0 | Пройдено | — |
+| CHK-08-002 | Заполнить поле с ошибкой → окно ошибок, победа не засчитана | P0 | Не запускали | — |
+| CHK-08-003 | Начать новую сетку при активной партии → отмена или замена по выбору игрока | P1 | Не запускали | — |
+| CHK-08-004 | Подтвердить новую сетку → новая задача и чистые счётчики | P1 | Не запускали | — |
+| CHK-08-005 | Поражение → отдельного условия нет | P3 | Не применимо | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-08_Win_Lose_And_Restart.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

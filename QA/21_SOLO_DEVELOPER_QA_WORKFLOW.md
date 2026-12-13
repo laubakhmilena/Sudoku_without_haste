@@ -1,33 +1,22 @@
-# 21 — Solo Developer QA Workflow
+# Как проверять игру, когда работаешь одна
 
-## Before each commit
+**Перед коммитом:** проверь правку и один соседний сценарий. Посмотри консоль. После правки правил запусти `node --check` и самопроверку генератора.
 
-Test changed function, inspect console/state, then one neighbor feature. Run `node --check` and generator self-test for logic changes.
+**Перед тестовой сборкой:** открой игру, пройди [короткий набор проверок](11_SMOKE_SUITE.md), сохрани и восстанови партию, повтори исправленные ошибки.
 
-## Before a test build
+**После исправления бага:** повтори старые шаги → проверь ожидаемый результат → проверь связанные места → обнови статус и приложи подтверждение.
 
-BVT → smoke → critical path → save/continue → known-issue retests → update changelog.
+**Перед выпуском:** проверить полный архив и Яндекс Игры, вручную пройти одну партию, провести сессию 30–60 минут, попробовать реальный телефон и обновить выводы.
 
-## Before release
-
-Clean package, platform preview, full smoke, Critical + Core regression, one exploratory charter, natural solve, 30–60 minute session, device/accessibility pass, readiness report and known issues.
-
-## After a bug fix
-
-Reproduce old failure → confirm expected result → local regression → neighboring systems → update bug/status/evidence.
-
-## Minimal impact suites
-
-| Change | Minimum checks |
+| Изменение | Минимальная проверка |
 |---|---|
-| UI/CSS | affected view + 320/390/800/1440 + keyboard focus + modal |
-| Input | mouse, keyboard, touch emulation, rapid input, pause |
-| Generator/rules | 200-seed self-test + each mode + win/wrong board |
-| Save | create/load/corrupt/migrate/reset + cloud preview |
-| Settings | default/change/restart/reset + dependent behavior |
-| Balance/givens/hints | all modes + boundary hints + achievement impact |
-| SDK/dependency | local no-SDK + Yandex preview ready/gameplay/cloud/ad |
-| Crash fix | exact repro + 20 repetition + neighboring state/save |
-| Release | RC checklist + Critical/Core regression + platform/device |
+| Интерфейс | Изменённый экран, ширины 320/390/800/1440, фокус и окна |
+| Управление | Мышь, клавиатура, имитация касаний, быстрый ввод, пауза |
+| Правила и генератор | 200 задач, все режимы, правильное и неверное заполнение |
+| Сохранение и настройки | Новая партия, загрузка, повреждение, перенос старых данных, сброс и облако |
+| SDK | Запуск без SDK и предпросмотр: загрузка, игровые сигналы, облако, реклама |
+| Падение игры | Повторить старый сбой, выполнить действие 20 раз, проверить состояние и сохранение |
 
-Keep the default daily suite under 10–15 minutes; reserve full regression for release candidates.
+На ежедневную проверку — 10–15 минут; весь набор оставляем для выпуска.
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/21_SOLO_DEVELOPER_QA_WORKFLOW.md) · [К оглавлению проверки](README.md)

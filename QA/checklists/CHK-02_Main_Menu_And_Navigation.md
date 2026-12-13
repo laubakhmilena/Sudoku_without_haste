@@ -1,12 +1,14 @@
-# CHK-02 Main Menu And Navigation
+# Главное меню и переходы
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-02-001 | Play открывает выбор режима | Menu | Mode select visible | P0 | Smoke | PASS |  |  | evidence/TC-UI-LEVELS_desktop.png |
-| CHK-02-002 | Отображаются четыре режима | Mode select | 4 correct cards | P0 | Functional | PASS | 4 cards |  | logs/run.log |
-| CHK-02-003 | Back возвращает на предыдущий экран | Levels/Game | Correct previous screen | P1 | Navigation | NOT_RUN |  |  |  |
-| CHK-02-004 | Continue видна только при active save | Saved/clean states | Visibility matches state | P0 | State | PASS |  |  | logs/tests.log |
-| CHK-02-005 | Быстрые двойные клики не создают две игры | Mode select | Single transition | P1 | Negative | NOT_RUN |  |  |  |
-| CHK-02-006 | Statistics/Achievements открываются | Menu | Modal shows current data | P2 | Functional | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-02-001 | Нажать «Играть» → откроется выбор режима | P0 | Пройдено | [TC-UI-LEVELS_desktop.png](../evidence/TC-UI-LEVELS_desktop.png) |
+| CHK-02-002 | Открыть выбор режима → видны четыре правильные карточки | P0 | Пройдено | [run.log](../logs/run.log) |
+| CHK-02-003 | Нажать «Назад» на поле и на выборе режима → предыдущий экран | P1 | Не запускали | — |
+| CHK-02-004 | Сравнить чистый запуск и запуск с партией → «Продолжить» видно только при сохранении | P0 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-02-005 | Дважды быстро нажать на режим → запускается только одна партия | P1 | Не запускали | — |
+| CHK-02-006 | Открыть статистику и достижения → открывается окно с актуальными данными | P2 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-02_Main_Menu_And_Navigation.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

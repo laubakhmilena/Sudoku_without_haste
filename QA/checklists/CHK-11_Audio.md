@@ -1,10 +1,12 @@
-# CHK-11 Audio
+# Звук
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-11-001 | Tap/warn/win tones | Physical audio | Distinct audible cues | P2 | Audio | BLOCKED | Headless no audio verification |  |  |
-| CHK-11-002 | Sound off suppresses cues | Setting off | Silence | P2 | Audio | BLOCKED |  |  |  |
-| CHK-11-003 | Pause/blur suspends AudioContext | Real browser | No sound in background | P2 | Lifecycle | BLOCKED |  |  |  |
-| CHK-11-004 | Music | N/A | No music implemented | P3 | Audio | NOT_APPLICABLE | Only synthesized cues |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-11-001 | На устройстве со звуком нажать, ошибиться и выиграть → три сигнала отличаются; в Chromium без окна звук не проверяли | P2 | Заблокировано | — |
+| CHK-11-002 | Отключить звук → полная тишина | P2 | Заблокировано | — |
+| CHK-11-003 | Поставить игру на паузу или снять фокус → фоновый звук остановлен | P2 | Заблокировано | — |
+| CHK-11-004 | Проверить музыку → музыка не предусмотрена, только звуковые сигналы | P3 | Не применимо | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-11_Audio.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

@@ -1,5 +1,8 @@
-# 23 — QA Changelog
+# Что изменилось в материалах проверки
 
-| Date | Build | Changes | Bugs | Verdict |
-|---|---|---|---|---|
-| 2026-07-20 | `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2` | Initial inventory; environment; BVT; 200 generator checks; core/responsive tests; full QA document set | Added BUG-001, BUG-002 | INSUFFICIENT DATA |
+| Дата | Изменения |
+|---|---|
+| 20.07.2026 | Зафиксировали состав сборки и окружение. Проверили запуск, 200 задач генератора, основные сценарии и размеры экрана. Записали BUG-001 и BUG-002. Итог по выпуску: данных недостаточно. |
+| 13.12.2026 | Переписали отчёты и чек-листы по-русски. Новых тестов не запускали, результаты старого прогона не меняли. |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/23_QA_CHANGELOG.md) · [К оглавлению проверки](README.md)

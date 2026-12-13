@@ -1,42 +1,22 @@
-# 19 — Test Execution Report
+# Итоги проверки 20 июля 2026 года
 
-- Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
-- Dates: 2026-07-20
-- Environment: `01_TEST_ENVIRONMENT.md`
+Сборка: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`. [Окружение](01_TEST_ENVIRONMENT.md) · [Что запускали](10_TEST_CASES.md).
 
-## Metrics
-
-| Metric | Count |
+| Результат | Количество |
 |---|---:|
-| Total test cases | 56 |
-| Passed | 18 |
-| Failed | 2 |
-| Blocked | 13 |
-| Not Run | 23 |
-| Not Applicable | 0 |
-| Pass rate among executed | 90.0% |
+| Всего | 56 |
+| Пройдено | 18 |
+| Не пройдено | 2 |
+| Заблокировано | 13 |
+| Не запускали | 23 |
+| Не применимо | 0 |
 
-Formula: `Passed / (Passed + Failed) × 100`. Blocked and Not Run are intentionally excluded from the pass rate and remain visible.
+90% — доля успешных **среди 20 выполненных** проверок. Заблокированные и не запущенные в этот процент не входят.
 
-## Executed coverage
+Проверили запуск меню, 200 задач генератора, запуск четырёх режимов, ввод, заметки, паузу, стрелки, локальные сохранения и настройки в тестовой копии, переход к победе и три размера окна. Победу получили на готовом решении через проверочный инструмент; вручную полную партию не проходили.
 
-Passed: initial DOM, 200 generator cases, all mode configurations, correct/wrong entry, notes, pause, keyboard arrows, local persistence, setting persistence, victory processing, three responsive boundaries. Failed: Undo visibility and accessible live feedback (represented by one test case; reproduced desktop/mobile).
+[Нашли два дефекта](14_BUG_REPORTS.md): скрыт «Отменить» и скрыты сообщения для программы чтения с экрана. Оба S3/P1; S1, S2 и S4 в этом прогоне не обнаружили. Отдельно записали четыре вопроса, которые требуют проверки.
 
-## Smoke and critical path
+Следом стоит проверить Яндекс Игры, повреждённые сохранения, английский на узком экране и ручную партию на реальном устройстве.
 
-Isolated browser smoke: PASS. Victory state transition: PASS using debug solve helper. Natural full manual solve: NOT_RUN. Exact Yandex-host smoke: BLOCKED.
-
-## Defects
-
-- Confirmed: 2.
-- S1: 0; S2: 0; S3: 2; S4: 0.
-- Priority P1: 2.
-- Potential defects: 4.
-
-## Confidence
-
-Moderate for core JavaScript state and responsive Chromium behavior. Low for platform integration, physical mobile/accessibility, long-session stability and release package completeness.
-
-## Recommendations
-
-Fix/review BUG-001 and BUG-002, then run platform preview smoke, corrupt-save tests, English mobile pass, natural manual solve and physical-device session.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/19_TEST_EXECUTION_REPORT.md) · [К оглавлению проверки](README.md)

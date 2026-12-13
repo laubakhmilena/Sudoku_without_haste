@@ -1,13 +1,15 @@
-# CHK-04 Controls And Input
+# Управление
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-04-001 | Mouse selects cell and number | Active game | Move applied | P0 | Input | PASS |  |  |  |
-| CHK-04-002 | Arrow keys move selection | Cell focused | Expected cell selected | P1 | Keyboard | PASS |  |  | logs/tests.log |
-| CHK-04-003 | 1–9 input obeys mode size | Active game | Allowed values only | P1 | Boundary | NOT_RUN |  |  |  |
-| CHK-04-004 | Delete/Backspace/0 erase | Editable filled cell | Cell cleared | P1 | Keyboard | NOT_RUN |  |  |  |
-| CHK-04-005 | N toggles notes | Active game | aria-pressed changes | P1 | Keyboard | NOT_RUN |  |  |  |
-| CHK-04-006 | Touch on physical device | Mobile device | No missed/double taps | P1 | Touch | BLOCKED | No physical device |  |  |
-| CHK-04-007 | Controller | N/A | No controller support declared | P3 | Controller | NOT_APPLICABLE | No controller handlers |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-04-001 | Выбрать клетку и число мышью → ход применился | P0 | Пройдено | — |
+| CHK-04-002 | Нажать стрелки в выбранной клетке → выбор переходит на соседнюю клетку | P1 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-04-003 | Проверить ввод 1–9 в режимах разных размеров → принимаются только разрешённые цифры | P1 | Не запускали | — |
+| CHK-04-004 | Нажать Delete, Backspace и 0 в изменяемой клетке → значение очищается | P1 | Не запускали | — |
+| CHK-04-005 | Нажать N → включаются заметки, меняется `aria-pressed` | P1 | Не запускали | — |
+| CHK-04-006 | Проверить касания на телефоне → нет потерянных и двойных нажатий; телефона не было | P1 | Заблокировано | — |
+| CHK-04-007 | Подключить контроллер → поддержка не заявлена | P3 | Не применимо | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-04_Controls_And_Input.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

@@ -1,11 +1,13 @@
-# CHK-10 Settings
+# Настройки
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-10-001 | Default toggles true | Fresh storage | sound/autoCheck/highlight on | P1 | Settings | PASS | Static/default + runtime |  |  |
-| CHK-10-002 | Highlight persists | Set off/restart | Remains off | P1 | Persistence | PASS |  |  | logs/tests.log |
-| CHK-10-003 | Sound off applies | Toggle off | No future tones and saved | P1 | Audio | PASS | Persistence only; audibility not measured |  | logs/run.log |
-| CHK-10-004 | autoCheck affects mistakes | On/off matrix | Expected behavior | P1 | Decision table | NOT_RUN |  |  |  |
-| CHK-10-005 | Reset cancel/confirm | Settings | Correct destructive confirmation | P1 | Recovery | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-10-001 | Открыть чистую игру → звук, автопроверка и подсветка включены | P1 | Пройдено | — |
+| CHK-10-002 | Выключить подсветку и перезапустить → подсветка остаётся выключенной | P1 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-10-003 | Выключить звук → настройка сохранена; реальное звучание в этом тесте не измеряли | P1 | Пройдено | [run.log](../logs/run.log) |
+| CHK-10-004 | Сравнить ошибки при включённой и отключённой автопроверке → счётчик меняется как ожидается | P1 | Не запускали | — |
+| CHK-10-005 | Отменить сброс, затем подтвердить → отмена ничего не удаляет, подтверждение сбрасывает прогресс | P1 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-10_Settings.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

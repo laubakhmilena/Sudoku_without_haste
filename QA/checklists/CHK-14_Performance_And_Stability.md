@@ -1,11 +1,13 @@
-# CHK-14 Performance And Stability
+# Скорость и стабильность
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-14-001 | Generator 200-puzzle self-test | QA runtime | No errors | P0 | Algorithm | PASS | 72 ms in this environment; not product SLA |  | logs/tests.log |
-| CHK-14-002 | Cold launch time | Real served build | Measured value | P1 | Performance | BLOCKED | Network navigation blocked |  |  |
-| CHK-14-003 | Long session memory | 60 min | No material growth | P1 | Stability | BLOCKED | Not executed |  |  |
-| CHK-14-004 | Repeated restarts | 50 cycles | No hang/leak | P1 | Stability | NOT_RUN |  |  |  |
-| CHK-14-005 | Console/page errors | Executed flows | No errors | P1 | Stability | PASS | None observed in QA bundle |  | logs/run.log |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-14-001 | Запустить самопроверку 200 задач → без ошибок; в этом окружении 72 мс | P0 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-14-002 | Замерить холодный запуск на обычном хостинге → есть результат; сетевой запуск был заблокирован | P1 | Заблокировано | — |
+| CHK-14-003 | Поиграть 60 минут и замерить память → нет заметного роста; тест не был доступен | P1 | Заблокировано | — |
+| CHK-14-004 | Создать 50 новых задач подряд → нет зависания и роста памяти | P1 | Не запускали | — |
+| CHK-14-005 | Посмотреть консоль при выполненных шагах → в тестовой копии ошибок не увидели | P1 | Пройдено | [run.log](../logs/run.log) |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-14_Performance_And_Stability.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

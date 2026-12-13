@@ -1,13 +1,15 @@
-# CHK-16 Accessibility
+# Доступность
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-16-001 | Keyboard cell navigation | Active game | Arrows work | P0 | Keyboard | PASS |  |  |  |
-| CHK-16-002 | Visible focus | Keyboard | Focus ring visible | P1 | Focus | PASS |  |  |  |
-| CHK-16-003 | Modal focus trap/initial focus | Open pause | Focus contained | P1 | Focus | PASS | Initial focus verified; full trap partially static-reviewed |  |  |
-| CHK-16-004 | Live feedback exposed | Trigger message | Screen reader can perceive | P0 | Screen reader | FAIL | display:none | BUG-002 | logs/tests.log |
-| CHK-16-005 | Text contrast/size measured | All states | Meets chosen target | P1 | Visual | NOT_RUN |  |  |  |
-| CHK-16-006 | Critical info not color-only | Errors/progress | Text/ARIA alternative | P1 | Perceivable | NOT_RUN | Partially reviewed statically; complete check not executed |  |  |
-| CHK-16-007 | Screen reader on NVDA/VoiceOver | Physical AT | Playable flow | P0 | AT | BLOCKED | AT unavailable |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-16-001 | В активной партии нажать стрелки → фокус переходит по клеткам | P0 | Пройдено | — |
+| CHK-16-002 | Перейти по игровым элементам клавиатурой → рамка видна | P1 | Пройдено | — |
+| CHK-16-003 | Открыть паузу → начальный фокус внутри окна; полный обход проверяли только частично по коду | P1 | Пройдено | — |
+| CHK-16-004 | Вызвать игровое сообщение → программа чтения может его получить; блок скрыт через `display:none` | P0 | Не пройдено | BUG-002 · [tests.log](../logs/tests.log) |
+| CHK-16-005 | Проверить размеры и контраст всех состояний → соответствует согласованной цели | P1 | Не запускали | — |
+| CHK-16-006 | Проверить ошибки и прогресс без цвета → есть текст или ARIA; пока только частичный просмотр кода | P1 | Не запускали | — |
+| CHK-16-007 | Пройти партию с NVDA и VoiceOver → игра доступна; этих условий не было | P0 | Заблокировано | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-16_Accessibility.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

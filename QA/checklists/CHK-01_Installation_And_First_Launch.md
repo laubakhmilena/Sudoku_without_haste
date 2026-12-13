@@ -1,12 +1,14 @@
-# CHK-01 Installation And First Launch
+# Первый запуск
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-01-001 | Основные HTML/CSS/JS присутствуют | Files supplied | App package contains required files | P0 | BVT | PASS | Syntax/DOM initialized |  | evidence/BVT-001_initial_menu.png |
-| CHK-01-002 | Referenced icon exists | Release package | Icon request resolves | P2 | Packaging | BLOCKED | Icon absent from supplied artifact; package completeness unknown |  | logs/build.log |
-| CHK-01-003 | Чистый первый запуск | Fresh storage | Menu opens without error | P0 | Smoke | PASS | QA bundle runtime |  | evidence/BVT-001_initial_menu.png |
-| CHK-01-004 | Повторный запуск | Active game saved | Continue appears | P0 | Recovery | PASS | Simulated clean document with preserved storage |  | logs/tests.log |
-| CHK-01-005 | Запуск с поврежденной конфигурацией | Corrupt storage | Defaults loaded safely | P1 | Negative | NOT_RUN |  |  |  |
-| CHK-01-006 | Корректное закрытие/pagehide | Active game | State saved | P1 | Lifecycle | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-01-001 | Проверить HTML, CSS и JS → все основные файлы на месте, меню запускается | P0 | Пройдено | [BVT-001_initial_menu.png](../evidence/BVT-001_initial_menu.png) |
+| CHK-01-002 | Проверить иконку полного архива → ссылка открывается; в выданных файлах иконки не было | P2 | Заблокировано | [build.log](../logs/build.log) |
+| CHK-01-003 | Открыть с пустым хранилищем → меню без ошибок | P0 | Пройдено | [BVT-001_initial_menu.png](../evidence/BVT-001_initial_menu.png) |
+| CHK-01-004 | Открыть с сохранённой партией → видна кнопка «Продолжить»; проверено в тестовом документе | P0 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-01-005 | Открыть с повреждённой конфигурацией → загрузятся безопасные настройки | P1 | Не запускали | — |
+| CHK-01-006 | Закрыть активную партию → состояние сохранится | P1 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-01_Installation_And_First_Launch.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

@@ -1,12 +1,14 @@
-# CHK-09 Save Load And Persistence
+# Сохранение и восстановление
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-09-001 | First active save created | Start game | Storage active populated | P0 | Save | PASS |  |  |  |
-| CHK-09-002 | Reload/Continue restores board | Saved game | Exact values restored | P0 | Load | PASS |  |  | logs/tests.log |
-| CHK-09-003 | Notes/counters selected cell persist | Saved game | Exact state restored | P1 | Load | PASS | Notes [1,2] restored |  | logs/run.log |
-| CHK-09-004 | Missing save defaults | Fresh storage | No Continue/defaults | P1 | Negative | NOT_RUN |  |  |  |
-| CHK-09-005 | Corrupt save sanitized | Invalid JSON/schema | No crash/safe defaults | P0 | Negative | NOT_RUN |  |  |  |
-| CHK-09-006 | Cloud save/load | Yandex player | Cross-device persistence | P0 | Platform | BLOCKED | No platform SDK |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-09-001 | Начать игру → появляется состояние текущей партии в хранилище | P0 | Пройдено | — |
+| CHK-09-002 | Перезапустить и нажать «Продолжить» → числа восстановились | P0 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-09-003 | Восстановить сохранение с заметками → сохраняются заметки, счётчики и выбранная клетка; заметки 1 и 2 восстановились | P1 | Пройдено | [run.log](../logs/run.log) |
+| CHK-09-004 | Запустить с пустым хранилищем → нет кнопки «Продолжить», используются настройки по умолчанию | P1 | Не запускали | — |
+| CHK-09-005 | Запустить с плохим JSON или старой схемой → нет падения, безопасное состояние | P0 | Не запускали | — |
+| CHK-09-006 | Сохранить у игрока Яндекс и открыть с другого устройства → прогресс восстановится; SDK не был доступен | P0 | Заблокировано | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-09_Save_Load_And_Persistence.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

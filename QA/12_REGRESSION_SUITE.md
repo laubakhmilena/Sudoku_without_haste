@@ -1,19 +1,9 @@
-# 12 — Regression Suite
+# Что повторно проверять после правок
 
-## Critical Regression
+- **После правки логики или сохранений:** запуск, генератор, все четыре режима, правильный и неверный ввод, восстановление, победа. Основные ID: BVT-001, TC-GEN-001, TC-MODE-DIAGONAL, TC-MODE-IRREGULAR, TC-MODE-CLASSIC, TC-MODE-MINI, TC-CORE-001, TC-CORE-002, TC-SAVE-001, TC-WIN-001.
+- **Перед тестовой сборкой:** добавить заметки, подсказки, настройки, паузу, смену режима и сброс.
+- **Перед выпуском:** проверить разные экраны, локализацию, доступность, звук, плохое сохранение и сбои SDK. Повторить известные дефекты, провести долгую сессию и вручную решить одну задачу.
 
-Run after any gameplay, generator, save or release change: BVT-001, TC-GEN-001, TC-MODE-DIAGONAL, TC-MODE-IRREGULAR, TC-MODE-CLASSIC, TC-MODE-MINI, TC-CORE-001, TC-CORE-002, TC-SAVE-001, TC-WIN-001. Estimated effort: small (minutes) in automated QA runtime, plus one natural manual solve before release.
+Критические проверки должны пройти. Остальные сбои и принятый риск фиксируем. Перед публичным выпуском нужно разблокировать проверки на площадке.
 
-## Core Regression
-
-Critical + notes, hints, pause, input, settings, mode replacement, reset. Run before every test build or after shared-state changes.
-
-## Extended Regression
-
-Core + responsive viewports, localization, accessibility, audio, corrupt save and SDK failure paths. Run before release candidate.
-
-## Full Regression
-
-All test cases, platform preview, browser/device matrix, long-session charter and all known-bug retests. Run before public release or major refactor.
-
-Criteria: no failed critical tests; failures have accepted risk; all blocked platform tests resolved for public release.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/12_REGRESSION_SUITE.md) · [К оглавлению проверки](README.md)

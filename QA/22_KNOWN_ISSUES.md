@@ -1,8 +1,10 @@
-# 22 — Known Issues
+# Известные проблемы
 
-| Bug | Severity/Priority | User impact | Workaround | Status |
-|---|---|---|---|---|
-| BUG-001 Undo control hidden | S3 / P1 | Cannot atomically revert a move | Erase selected cell; notes/counters may require manual recovery | Open |
-| BUG-002 Live gameplay feedback hidden from accessibility tree | S3 / P1 | Screen-reader users may miss feedback | Some state is available through cell ARIA/HUD | Open |
+| ID | Проблема | Что можно сделать |
+|---|---|---|
+| BUG-001 (S3/P1) | Кнопка «Отменить» скрыта после хода | Очистить клетку вручную. Заметки и счётчики не восстанавливаются за одно действие |
+| BUG-002 (S3/P1) | Игровые сообщения скрыты от программы чтения с экрана | Часть данных есть в подписях клеток, но они не заменяют все сообщения |
 
-Potential defects are intentionally excluded; see `14_BUG_REPORTS.md`.
+Обе проблемы открыты **по итогам прогона 20 июля 2026 года**. [Шаги и неподтверждённые случаи](14_BUG_REPORTS.md).
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/22_KNOWN_ISSUES.md) · [К оглавлению проверки](README.md)

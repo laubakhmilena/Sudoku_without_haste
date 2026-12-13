@@ -1,7 +1,9 @@
-# CHK-13 Physics And Collisions
+# Физика и столкновения
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-13-001 | Physics/collisions | N/A | No physics system | P3 | N/A | NOT_APPLICABLE | Sudoku DOM game |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-13-001 | Проверить, применима ли физика → у браузерного судоку нет физики и столкновений | P3 | Не применимо | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-13_Physics_And_Collisions.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

@@ -1,30 +1,17 @@
-# 17 — Localization Report
+# Русский и английский интерфейс
 
-## Scope
+Оба словаря находятся в `game.js`. Русский интерфейс проверяли в запущенной сборке. Английский посмотрели в коде, но не включили через SDK Яндекс Игр.
 
-RU and EN dictionaries are embedded in `game.js`. Russian was exercised in runtime; English was statically reviewed but not activated through Yandex SDK.
-
-| Check | RU | EN | Notes |
-|---|---|---|---|
-| Main menu/modes | PASS runtime | NOT_RUN | Dictionary complete |
-| Gameplay/HUD | PASS runtime | NOT_RUN | Placeholders `{time}`, `{mistakes}` present |
-| Tutorials | PASS partial | NOT_RUN | Per-mode custom pages |
-| Statistics/achievements | NOT_RUN | NOT_RUN | Static strings exist |
-| Aria labels | PASS partial | NOT_RUN | row/column/value/given/notes/error |
-| Long mobile text | PASS RU screenshots | NOT_RUN | English could expand |
-| Fonts/Cyrillic | PASS | N/A | System font fallback |
-
-## Terminology glossary
-
-| Concept | RU | EN |
+| Раздел | Русский | Английский |
 |---|---|---|
-| Given cell | исходная клетка | given cell |
-| Notes | заметки | notes |
-| Hint | подсказка | hint |
-| Mistake | ошибка | mistake |
-| Diagonals | Диагонали | Diagonals |
-| Islands | Острова | Islands |
-| New grid | Новая сетка | New grid |
-| Saved game | Сохранённая партия | Saved game |
+| Меню, выбор режима, поле и счётчики | Проверено | Не запускали |
+| Обучение и подписи клеток для экранного диктора | Проверено частично | Не запускали |
+| Статистика и достижения | Не запускали | Не запускали |
+| Длинный текст на узком экране | Русские скриншоты проверены | Не запускали |
+| Кириллица и запасной системный шрифт | Проверено | Не относится к английской версии |
 
-Recommendation: run full English flows at 320x568 and 390x844 in Yandex preview, including achievement cards and confirmation dialogs.
+Примеры соответствия терминов: «исходная клетка» → `given cell`, «заметки» → `notes`, «подсказка» → `hint`, «ошибка» → `mistake`, «Диагонали» → `Diagonals`, «Острова» → `Islands`, «Новая сетка» → `New grid`, «Сохранённая партия» → `Saved game`. Заглушки `{time}` и `{mistakes}` присутствуют.
+
+Перед выпуском пройти английскую версию при 320×568 и 390×844, включая карточки достижений и окна подтверждения. Проверить, что не видны ключи перевода и тексты не смешиваются.
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/17_LOCALIZATION_REPORT.md) · [К оглавлению проверки](README.md)

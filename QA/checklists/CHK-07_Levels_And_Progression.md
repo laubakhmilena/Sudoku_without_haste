@@ -1,12 +1,14 @@
-# CHK-07 Levels And Progression
+# Режимы и прогресс
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-07-001 | Diagonal rules/42 givens | Start diagonal | Correct config | P0 | Mode | PASS |  |  |  |
-| CHK-07-002 | Irregular regions/43 givens | Start irregular | Correct config | P0 | Mode | PASS |  |  |  |
-| CHK-07-003 | Classic/44 givens | Start classic | Correct config | P0 | Mode | PASS |  |  |  |
-| CHK-07-004 | Mini 6x6/24 givens | Start mini | Correct config | P0 | Mode | PASS |  |  |  |
-| CHK-07-005 | 200 generated puzzles unique | Debug self-test | 0 failures | P0 | Algorithm | PASS | 200/200 |  | logs/tests.log |
-| CHK-07-006 | All-modes achievement | 4 completed games | Unlocks once | P2 | Progression | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-07-001 | Запустить «Диагонали» → поле 9×9, 42 исходные клетки и две диагонали | P0 | Пройдено | — |
+| CHK-07-002 | Запустить «Острова» → неровные области и 43 исходные клетки | P0 | Пройдено | — |
+| CHK-07-003 | Запустить «Классику» → 44 исходные клетки | P0 | Пройдено | — |
+| CHK-07-004 | Запустить «Мини» → 6×6 и 24 исходные клетки | P0 | Пройдено | — |
+| CHK-07-005 | Запустить самопроверку → 200 из 200 задач без ошибок | P0 | Пройдено | [tests.log](../logs/tests.log) |
+| CHK-07-006 | Решить по одной задаче каждого режима → достижение открывается один раз | P2 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-07_Levels_And_Progression.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

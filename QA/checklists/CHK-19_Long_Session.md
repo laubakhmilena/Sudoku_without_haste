@@ -1,10 +1,12 @@
-# CHK-19 Long Session
+# Долгая сессия
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-19-001 | 60-minute active session | Real browser | Stable timer/input/memory | P1 | Soak | BLOCKED | Not executed |  |  |
-| CHK-19-002 | 50 pause/resume cycles | Active game | No stuck pause | P1 | Soak | NOT_RUN |  |  |  |
-| CHK-19-003 | 50 new-puzzle cycles | Active game | No generation failure | P1 | Soak | NOT_RUN |  |  |  |
-| CHK-19-004 | History >80 actions | Active game | Caps at 80 and stable | P2 | Boundary | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-19-001 | Играть час в обычном браузере → стабильны таймер, ввод и память; этот прогон не проводили | P1 | Заблокировано | — |
+| CHK-19-002 | Поставить на паузу и возобновить 50 раз → пауза не застревает | P1 | Не запускали | — |
+| CHK-19-003 | Запустить 50 новых задач → генерация не ломается | P1 | Не запускали | — |
+| CHK-19-004 | Сделать больше 80 действий → история ограничена 80, игра остаётся стабильной | P2 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-19_Long_Session.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

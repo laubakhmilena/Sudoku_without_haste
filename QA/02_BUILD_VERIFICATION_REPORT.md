@@ -1,27 +1,17 @@
-# 02 — Build Verification Report
+# Запускается ли сборка
 
-- Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
-- Verdict: **PASS WITH LIMITATIONS**
+**Итог: запускается в тестовом окружении, но не все способы запуска проверены.**
 
-## Результаты
+| Проверка | Результат |
+|---|---|
+| Наличие HTML, CSS и JS | Все три файла были на месте |
+| Синтаксис JS | `node --check` завершился с кодом 0 |
+| Установка зависимостей | Пакеты для запуска не нужны |
+| Стартовый экран | Заголовок, меню и кнопки появились в Chromium |
+| Генератор | 200 задач в четырёх режимах, ошибок нет, 72 мс в этом окружении |
+| Обычный запуск по HTTP и на Яндекс Играх | Заблокирован окружением, SDK не проверен |
+| Иконка | Ссылка есть, файла в предоставленном наборе не было; нужен полный архив |
 
-| Проверка | Статус | Факт |
-|---|---|---|
-| Наличие HTML/CSS/JS | PASS | Все три основных файла доступны |
-| JS syntax | PASS | `node --check` exit 0 |
-| Package dependencies | PASS | package manager/dependencies отсутствуют |
-| Инициализация DOM | PASS | Chromium отобразил menu, title и controls |
-| Встроенные generator tests | PASS | 200 puzzles, 4 modes, 0 problems, 72 ms в данном окружении |
-| Exact HTTP/Yandex launch | BLOCKED | Chromium URLBlocklist/container networking |
-| Platform SDK | BLOCKED | YaGames environment недоступна |
-| Referenced icon | WARNING | `icons/icon_512x512.png` отсутствует в предоставленном наборе |
+Тест не подтверждает публикацию, загрузку по сети, работу SDK, рекламы или облака, реальные Firefox/Safari и телефоны, вывод звука и стабильность долгой сессии. [Подробности окружения](01_TEST_ENVIRONMENT.md).
 
-## Предупреждения
-
-- Релизный package completeness невозможно подтвердить.
-- Отсутствующий icon зафиксирован как potential packaging defect до подтверждения состава репозитория.
-- Ошибки SDK намеренно подавляются кодом, поэтому production diagnostics ограничены.
-
-## Что не проверено
-
-Публикация, moderation, SDK ready/gameplay signals, cloud save, rewarded ad, реальные браузеры Firefox/Safari, реальные mobile devices, network failures, sound output, long session и производительность rendering.
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/02_BUILD_VERIFICATION_REPORT.md) · [К оглавлению проверки](README.md)

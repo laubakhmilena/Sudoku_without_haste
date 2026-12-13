@@ -1,11 +1,13 @@
-# 24 — Open Questions
+# Что нужно уточнить
 
-| ID | Question | Why important | Component | Current assumption | Risk | Recommended resolution |
-|---|---|---|---|---|---|---|
-| Q-001 | Undo intentionally hidden? | Determines BUG-001/design | Gameplay UI | Assume unintended | May close valid feature bug | Decide and document; expose or remove code/text |
-| Q-002 | What is complete release archive? | Missing icon/manifest | Packaging | Only 3 source files supplied | False package defect or failed release | Provide archive/repository |
-| Q-003 | Exact target browsers/devices? | Compatibility scope | Platform | Modern web/Yandex | Unsupported device issues | Define minimum matrix |
-| Q-004 | Required accessibility target? | Release criteria | Accessibility | Best-effort WCAG 2.2/XAG | Under/over-testing | Choose target and AT matrix |
-| Q-005 | Cloud conflict policy? | Data loss risk | Save | Latest updatedAt wins | Clock skew can overwrite | Define deterministic conflict policy |
-| Q-006 | Can old v1 fixtures be provided? | Migration verification | Save | Migration intended | Legacy users may lose active game | Supply anonymized fixtures |
-| Q-007 | Is rewarded ad mandatory for hints? | Offline behavior | Ads | No SDK gives no extra hints | Poor offline experience | Confirm fallback design |
+| ID | Вопрос | Зачем |
+|---|---|---|
+| Q-001 | Кнопка «Отменить» скрыта специально? | Если нет, исправить BUG-001. Если да, согласовать и описать поведение |
+| Q-002 | Что входит в полный релизный архив? | Проверить наличие иконки и файлов площадки |
+| Q-003 | Какие браузеры и устройства обязательны? | Определить минимальный набор проверок |
+| Q-004 | Какую доступность хотим поддержать? | Выбрать проверки и устройства для экранного диктора |
+| Q-005 | Как выбирать сохранение при конфликте в облаке? | Разные часы устройств могут скрыть свежий прогресс |
+| Q-006 | Есть ли примеры сохранений v1? | На обезличенных примерах проверить перенос старой партии |
+| Q-007 | Что происходит, если нужна подсказка, а рекламы нет? | Определить поведение без сети или SDK |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/24_OPEN_QUESTIONS.md) · [К оглавлению проверки](README.md)

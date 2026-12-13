@@ -1,12 +1,14 @@
-# CHK-15 Compatibility
+# Совместимость
 
-Build: `source-artifact-2026-07-20 / game.js sha256 e347f3f65ac2`
+Результаты прогона от 20 июля 2026 года. «Заблокировано» значит, что не было условий для проверки.
 
-| Check ID | Проверка | Предусловие | Ожидаемый результат | Priority | Type | Status | Комментарий | Bug | Evidence |
-|---|---|---|---|---|---|---|---|---|---|
-| CHK-15-001 | Chromium 144 desktop 1440x900 | QA runtime | Critical UI works | P0 | Browser | PASS |  |  |  |
-| CHK-15-002 | 390x844 touch emulation | Mobile emulation | No overflow | P1 | Responsive | PASS |  |  | evidence/mobile-390x844.png |
-| CHK-15-003 | 320x568 boundary | Small emulation | No overflow | P1 | Responsive | PASS |  |  | evidence/small-320x568.png |
-| CHK-15-004 | 800x600 | Tablet viewport | No overflow | P1 | Responsive | PASS |  |  | evidence/tablet-800x600.png |
-| CHK-15-005 | Firefox/Safari/Edge | Physical browsers | Critical path works | P1 | Browser | NOT_RUN |  |  |  |
-| CHK-15-006 | Fullscreen/resize/OS scaling | Real browser | Stable layout | P2 | Window | NOT_RUN |  |  |  |
+| ID | Проверка → ожидаемый результат и примечание | Приоритет | Итог | Подтверждение |
+|---|---|---|---|---|
+| CHK-15-001 | Запустить Chromium 144 при 1440×900 → основные элементы работают | P0 | Пройдено | — |
+| CHK-15-002 | Имитировать 390×844 → поле и кнопки помещаются | P1 | Пройдено | [mobile-390x844.png](../evidence/mobile-390x844.png) |
+| CHK-15-003 | Имитировать 320×568 → поле и кнопки помещаются | P1 | Пройдено | [small-320x568.png](../evidence/small-320x568.png) |
+| CHK-15-004 | Открыть 800×600 → поле и кнопки помещаются | P1 | Пройдено | [tablet-800x600.png](../evidence/tablet-800x600.png) |
+| CHK-15-005 | Повторить основной путь в Firefox, Safari и Edge → сценарий работает | P1 | Не запускали | — |
+| CHK-15-006 | Перейти в полный экран, сменить размер и масштаб системы → интерфейс не ломается | P2 | Не запускали | — |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/checklists/CHK-15_Compatibility.md) · [К оглавлению чек-листов](../09_MASTER_CHECKLIST.md)

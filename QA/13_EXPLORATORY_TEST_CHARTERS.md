@@ -1,19 +1,25 @@
-# 13 — Exploratory Test Charters
+# Идеи для свободных проверок
 
-| Charter ID | Goal | Scope | Risks | Ideas | Timebox | Data | Observations | Problems | Questions | Conclusion |
-|---|---|---|---|---|---|---|---|---|---|---|
-| EXP-001 | Первый запуск новым игроком | Menu/tutorial/first move | discoverability, unclear rules | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-002 | Полный основной цикл | mode to victory | soft lock, wrong stats | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-003 | Быстрый хаотичный ввод | board/tools | double actions, race | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-004 | Неверный порядок действий | modals/navigation | state corruption | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-005 | Границы игрового пространства | responsive board | clipping/unreachable controls | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-006 | Переходы состояний | menu/levels/game/modals | stuck screen | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-007 | Pause, Alt+Tab, return | lifecycle | timer/save/audio | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-008 | Многократный restart | generator/save | hang/repeated seed | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-009 | Длительная сессия | 60 minutes | memory/timer drift | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-010 | Минимумы/максимумы | 0 hints/large stats | overflow/negative | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-011 | Сохранение/восстановление | local/cloud | data loss | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-012 | Слабая обратная связь | all actions | unclear state | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-013 | Доступность интерфейса | keyboard/AT | hidden info/focus | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-014 | Самая тяжёлая сцена | 9x9/restarts | slow frames/generation | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
-| EXP-015 | Soft-lock hunt | all modes | cannot progress/recover | Too fast/slow; repeat; zero/max; cancel; interrupt; wrong order; simultaneous actions | 20–30 min | Fresh and active saves; corrupt values as relevant | NOT_EXECUTED | None confirmed by this charter | See Open Questions | Run in future session |
+Исследовательские сессии из этого списка **не проводились**. Это план следующих проверок, не список найденных ошибок. Для короткой сессии выделить 20–30 минут. Проверку долгой партии вести 60 минут.
+
+Попробовать чистый запуск и активное сохранение, очень быстрый и медленный ввод, повторение, ноль и максимум, отмену, прерывание и действия не по порядку. Повреждённые данные использовать там, где это уместно.
+
+| ID | Сценарий | На что смотреть |
+|---|---|---|
+| EXP-001 | Первый запуск, обучение и первый ход | Понятно ли, с чего начать |
+| EXP-002 | Путь от выбора режима до победы | Нет ли тупика и ошибок статистики |
+| EXP-003 | Очень быстрые клики | Не дублируются ли действия |
+| EXP-004 | Переходы и окна не по порядку | Не портится ли состояние |
+| EXP-005 | Поле на узком экране | Не пропадают ли кнопки |
+| EXP-006 | Меню, выбор, партия и окна | Не застревает ли один из экранов |
+| EXP-007 | Пауза, Alt+Tab и возврат | Таймер, звук и сохранение |
+| EXP-008 | Много новых партий подряд | Нет ли зависания или повтора задач |
+| EXP-009 | Час игры | Память и точность таймера |
+| EXP-010 | Ноль подсказок, большие счётчики | Переполнение и отрицательные значения |
+| EXP-011 | Локальное и облачное восстановление | Потеря данных |
+| EXP-012 | Обратная связь на действия | Понятно ли состояние игры |
+| EXP-013 | Только клавиатура и экранный диктор | Видимость фокуса, объявления |
+| EXP-014 | Поле 9×9 и много перезапусков | Долгая генерация и рывки |
+| EXP-015 | Попытка застрять во всех режимах | Можно ли вернуться к игре |
+
+[Первоначальная версия документа](https://github.com/laubakhmilena/Sudoku_without_haste/blob/1b59abc425357731a5f7a52fa8fd0d89dd0ac766/QA/13_EXPLORATORY_TEST_CHARTERS.md) · [К оглавлению проверки](README.md)
