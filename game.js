@@ -844,7 +844,7 @@
   }
 
   function loadSdkScript() {
-    const localHost = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+    const localHost = location.hostname.endsWith(".github.io") || ["localhost", "127.0.0.1", ""].includes(location.hostname);
     if (window.YaGames || location.protocol === "file:" || localHost) {
       return Promise.resolve();
     }
